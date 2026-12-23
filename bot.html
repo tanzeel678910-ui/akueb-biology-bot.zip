@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biology Bot: Cells and Tissues</title>
+<style>
+body{font:17px/1.5 system-ui;max-width:650px;margin:auto;padding:12px;background:#eef7f3;color:#123}
+h1{background:#0b6b4f;color:#fff;padding:16px;border-radius:14px;font-size:1.3rem}
+div p{background:#fff;padding:10px 14px;border-radius:14px}
+div p.me{background:#0b6b4f;color:#fff;margin-left:40px}
+input,button{font:inherit;padding:10px;border-radius:20px;border:1px solid #0b6b4f}
+input{width:100%;box-sizing:border-box}
+button{background:#0b6b4f;color:#fff;margin:6px 4px 0 0}
+</style>
+<h1>🧬 Biology Bot: Cells and Tissues</h1>
+<div id="chat"></div>
+<form id="f"><input id="q" placeholder="Ask: What is osmosis?"><button>Ask</button><button type="button" id="list">Show questions</button></form>
+<script>
+const data=[
+["magnification","What is magnification?","How many times bigger an image looks than the real object. Total = eyepiece × objective lens."],
+["resolution","What is resolution?","The ability to see two close points as separate."],
+["cell theory","What is the cell theory?","1. Living things are made of cells.\n2. The cell is the basic unit of structure and function.\n3. Cells come from existing cells."],
+["nucleus","What does the nucleus do?","It holds DNA and controls the cell's activities."],
+["mitochondria","What do mitochondria do?","They carry out aerobic respiration and make ATP."],
+["ribosome","What do ribosomes do?","They make proteins."],
+["chloroplast","What do chloroplasts do?","They carry out photosynthesis."],
+["lysosome","What do lysosomes do?","Their enzymes digest waste and worn-out cell parts."],
+["golgi","What do Golgi bodies do?","They modify, pack and send out materials."],
+["cell wall","What does the cell wall do?","It supports and protects the cell. In plants it is mainly cellulose."],
+["plant animal cell","Difference between plant and animal cells?","Plant cells have a cell wall, chloroplasts and usually a large central vacuole. Animal cells have no cell wall or chloroplasts."],
+["prokaryotic eukaryotic","Difference between prokaryotic and eukaryotic cells?","Prokaryotic cells have no true nucleus or membrane-bound organelles. Eukaryotic cells have both."],
+["diffusion","What is diffusion?","Movement of particles from higher to lower concentration."],
+["osmosis","What is osmosis?","Movement of water through a partially permeable membrane from a dilute solution to a more concentrated one."],
+["active transport","What is active transport?","Movement of substances from lower to higher concentration using energy (ATP)."],
+["hypertonic","What is a hypertonic solution?","It has more solute than the cell, so the cell loses water."],
+["hypotonic","What is a hypotonic solution?","It has less solute than the cell, so the cell gains water."],
+["plasmolysis","What is plasmolysis?","A plant cell loses water and its membrane pulls away from the cell wall."],
+["stem cell","What are stem cells?","Unspecialised cells that can divide and become specialised cells."],
+["tissue","What is a tissue?","A group of similar cells working together to do a function."],
+["xylem","What does xylem do?","It carries water and minerals and supports the plant."],
+["phloem","What does phloem do?","It carries food made in the leaves to other parts of the plant."]];
+const norm=t=>" "+t.toLowerCase().replace(/[^a-z ]/g," ").split(" ").filter(w=>w).map(w=>w.length>3?w.replace(/s$/,""):w).join(" ")+" ";
+function say(t,c){const p=document.createElement("p");p.textContent=t;p.className=c||"";p.style.whiteSpace="pre-line";chat.append(p);p.scrollIntoView()}
+f.onsubmit=e=>{e.preventDefault();const t=q.value.trim();if(!t)return;say(t,"me");q.value="";
+const s=norm(t);
+const found=data.filter(d=>norm(d[0]).trim().split(" ").every(w=>s.includes(" "+w+" ")));
+say(found.length?found.map(d=>d[1]+"\n"+d[2]).join("\n\n"):"I don't have that answer yet. Tap Show questions, or ask your teacher.")};
+list.onclick=()=>say(data.map(d=>d[1]).join("\n"));
+say("Hi! Ask me about cells and tissues.");
+</script>
