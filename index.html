@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AKU-EB Class 9 Biology Bot</title>
+<meta name="claude:search" content="A Biology study chatbot for AKU-EB Class 9 students. Choose a chapter, then learn with a teacher mode, get homework help, or take practice tests. Simple chat layout with a built-in chapter outline.">
+<style>
+:root{box-sizing:border-box;--bg:#f3f7f5;--card:#fff;--ink:#132a22;--mut:#52685f;--acc:#0b6b4f;--on:#fff;--line:#c9d8d1;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b17;--card:#172822;--ink:#e6f1ec;--mut:#9db5ab;--acc:#5fd0a8;--on:#06251a;--line:#2d473d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b17;--card:#172822;--ink:#e6f1ec;--mut:#9db5ab;--acc:#5fd0a8;--on:#06251a;--line:#2d473d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 12px}
+input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+input,select,textarea{width:100%}
+button{cursor:pointer}
+button[aria-pressed=true],#send{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.msg{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{border-left:4px solid var(--acc)}
+small,summary{color:var(--mut)}
+a{color:var(--acc)}
+h1{background:linear-gradient(120deg,#0b6b4f,#12798a);color:#fff;padding:20px 16px;border-radius:16px}
+h1::before{content:"🧬 "}
+button{border-radius:999px;font-weight:600}
+select,textarea{border-radius:12px}
+.msg{border-radius:4px 16px 16px 16px;box-shadow:0 1px 4px #0002}
+.msg.me{background:var(--acc);color:var(--on);border-radius:16px 4px 16px 16px;margin-left:40px}
+.msg img{display:block;width:100%;background:#fff;border-radius:10px;margin:8px 0;white-space:normal}
+</style></head><body><main>
+<h1>AKU-EB Class 9 Biology Bot</h1>
+<p><b>1.</b> Choose a chapter. <b>2.</b> Pick a mode. <b>3.</b> Tap Start.</p>
+<select id="ch" aria-label="Chapter"><option value="0">All chapters</option><option value="1">1. Introduction to Biology</option><option value="2">2. Solving a Biological Problem</option><option value="3">3. Biodiversity</option><option value="4">4. Cells and Tissues</option><option value="5">5. Gaseous Exchange</option><option value="6">6. Enzymes</option><option value="7">7. Bioenergetics</option><option value="8">8. Nutrition and Digestion</option><option value="9">9. Transport</option></select>
+<small>Built-in outline of the January 2025 syllabus. Confirm details with the official syllabus and your teacher.</small>
+<input id="code" type="password" placeholder="Class access code (if your teacher gave one)" aria-label="Access code">
+<div class="row" id="modes"></div>
+<div id="chat" aria-live="polite"></div>
+<textarea id="q" rows="3"></textarea>
+<div class="row"><button id="send">Send</button><button id="start">Start</button><button id="easy">Very short and simple</button><button id="draw">Show a diagram</button><button id="new">New chat</button></div>
+<small id="model"></small><br><small>AI can make mistakes. Check important answers with your textbook or teacher.</small>
+</main>
+<script src="/static/app.js"></script></body></html>
